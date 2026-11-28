@@ -103,8 +103,12 @@ function loadPersistedIndex(): PersistedRagIndex {
 }
 
 function savePersistedIndex(index: PersistedRagIndex): void {
-  fs.mkdirSync(path.dirname(INDEX_FILE_PATH), { recursive: true });
-  fs.writeFileSync(INDEX_FILE_PATH, JSON.stringify(index, null, 2), 'utf-8');
+  try {
+    fs.mkdirSync(path.dirname(INDEX_FILE_PATH), { recursive: true });
+    fs.writeFileSync(INDEX_FILE_PATH, JSON.stringify(index, null, 2), 'utf-8');
+  } catch {
+    // На Vercel serverless файловая система read-only, держим индекс в памяти
+  }
   memoryIndex = index;
 }
 

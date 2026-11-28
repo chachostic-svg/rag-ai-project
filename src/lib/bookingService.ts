@@ -5,6 +5,11 @@ import {
   extractGoogleFileId,
   getServiceAccountAccessToken,
 } from '@/lib/googleDriveSync';
+import {
+  hasNeonDatabase,
+  listBookingsFromNeon,
+  insertBookingIntoNeon,
+} from '@/lib/neonDb';
 
 export interface StudentBooking {
   id: string;
@@ -462,8 +467,13 @@ function appendBookingToLocalXlsx(booking: StudentBooking): void {
 
 export async function listAllBookings(): Promise<{
   bookings: StudentBooking[];
-  storage: 'google-sheets' | 'local-excel';
+  storage: 'neon-postgres' | 'google-sheets' | 'local-excel';
 }> {
+  if (hasNeonDatabase()) {
+    const bookings = await listBookingsFromNeon();
+    return { bookings, storage: 'neon-postgres' };
+  }
+
   const spreadsheetId = getTargetSpreadsheetId();
   const accessToken = await getServiceAccountAccessToken();
 
@@ -483,7 +493,7 @@ export async function findFreeSlots(params: {
   date: string;
   weekday: string;
   results: FreeSlotResult[];
-  storage: 'google-sheets' | 'local-excel';
+  storage: 'neon-postgres' | 'google-sheets' | 'local-excel';
 }> {
   const parsedDate = new Date(`${params.date}T12:00:00`);
   if (Number.isNaN(parsedDate.getTime())) {
@@ -568,7 +578,7 @@ export async function bookStudent(params: {
   format?: string;
 }): Promise<{
   booking: StudentBooking;
-  storage: 'google-sheets' | 'local-excel';
+  storage: 'neon-postgres' | 'google-sheets' | 'local-excel';
 }> {
   // Находим преподавателя по языку или имени
   const teacherEntry =
@@ -643,15 +653,29 @@ export async function bookStudent(params: {
     createdAt: new Date().toISOString(),
   };
 
-  // Всегда сохраняем в локальный Excel, чтобы локальная копия тоже была актуальна
-  appendBookingToLocalXlsx(booking);
+  // Сохраняем в локальный Excel (на Vercel файловая система read-only, поэтому ошибки записи игнорируем)
+  try {
+    appendBookingToLocalXlsx(booking);
+  } catch {
+    // Vercel serverless read-only filesystem
+  }
+
+  let savedToNeon = false;
+  if (hasNeonDatabase()) {
+    await insertBookingIntoNeon(booking);
+    savedToNeon = true;
+  }
 
   const spreadsheetId = getTargetSpreadsheetId();
   const accessToken = await getServiceAccountAccessToken();
 
   if (spreadsheetId && accessToken) {
     await appendBookingToGoogleSheet(spreadsheetId, accessToken, booking);
-    return { booking, storage: 'google-sheets' };
+    return { booking, storage: savedToNeon ? 'neon-postgres' : 'google-sheets' };
+  }
+
+  if (savedToNeon) {
+    return { booking, storage: 'neon-postgres' };
   }
 
   return { booking, storage: 'local-excel' };
