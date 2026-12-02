@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   COURSES_DATA,
   TEACHERS_DATA,
@@ -182,6 +183,9 @@ export default function LanguageCenterLanding() {
           </nav>
 
           <div className="nav-actions">
+            <Link href="/tutor" className="btn btn-sky btn-sm">
+              AI Репетитор
+            </Link>
             <a href="#apply" className="btn btn-accent btn-sm">
               Пробный урок
             </a>

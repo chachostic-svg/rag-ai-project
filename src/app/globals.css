@@ -1,4 +1,26 @@
+@tailwind components;
+@tailwind utilities;
+
 :root {
+  --background: 120 11% 96%;
+  --foreground: 200 60% 2%;
+  --card: 120 11% 96%;
+  --card-foreground: 200 60% 2%;
+  --primary: 206 30% 40%;
+  --primary-foreground: 120 11% 96%;
+  --secondary: 128 10% 81%;
+  --secondary-foreground: 204 21% 14%;
+  --muted: 128 10% 81%;
+  --muted-foreground: 206 30% 40%;
+  --accent: 192 24% 66%;
+  --accent-foreground: 200 60% 2%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 136 9% 74%;
+  --input: 136 9% 74%;
+  --ring: 206 30% 40%;
+  --radius: 0.75rem;
+
   /* Пользовательская палитра: #CAD2CB, #020608, #1C252B, #486B85, #93B4BC */
   --palette-light: #CAD2CB;
   --palette-darkest: #020608;
