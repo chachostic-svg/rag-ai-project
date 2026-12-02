@@ -723,27 +723,28 @@ export default function AiTutorWorkspace() {
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-[#486B85] bg-gradient-to-br from-[#020608] via-[#1C252B] to-[#2c4354] text-[#f5f7f5]">
+          <Card className="border-2 border-[#486B85] bg-[#f5f7f5] text-[#020608]">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="text-[#f5f7f5] flex items-center gap-2">
-                  <Crown className="h-5 w-5 text-[#93B4BC]" /> Тариф Pro
+                <CardTitle className="text-[#020608] flex items-center gap-2">
+                  <Crown className="h-5 w-5 text-[#486B85]" /> Тариф Pro
                 </CardTitle>
                 <Badge variant="pro">$19 / месяц</Badge>
               </div>
-              <CardDescription className="text-[#CAD2CB]">
+              <CardDescription className="text-[#1C252B] font-medium">
                 Полный доступ ко всем языкам и AI-инструментам
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm text-[#CAD2CB]">
+            <CardContent className="space-y-3 text-sm text-[#020608]">
               <div>✓ <strong>Все 7 языков</strong> без ограничений и блокировок</div>
               <div>✓ <strong>Неограниченное время</strong> практики 24/7</div>
-              <div>✓ <Mic className="inline h-3.5 w-3.5 text-[#93B4BC]" /> Проверка произношения и <strong>Speaking</strong></div>
-              <div>✓ <Volume2 className="inline h-3.5 w-3.5 text-[#93B4BC]" /> <strong>Listening</strong> (аудирование с вопросами)</div>
-              <div>✓ <PenTool className="inline h-3.5 w-3.5 text-[#93B4BC]" /> Глубокий <strong>разбор ошибок по Writing</strong></div>
+              <div>✓ <Mic className="inline h-3.5 w-3.5 text-[#486B85]" /> Проверка произношения и <strong>Speaking</strong></div>
+              <div>✓ <Volume2 className="inline h-3.5 w-3.5 text-[#486B85]" /> <strong>Listening</strong> (аудирование с вопросами)</div>
+              <div>✓ <PenTool className="inline h-3.5 w-3.5 text-[#486B85]" /> Глубокий <strong>разбор ошибок по Writing</strong></div>
               {profile?.plan !== 'pro' && (
                 <Button
-                  className="w-full mt-2 bg-[#93B4BC] text-[#020608] hover:bg-[#CAD2CB]"
+                  variant="pro"
+                  className="w-full mt-2"
                   onClick={() => {
                     setUpgradeReason('Переходите на Pro для безлимитного обучения на всех 7 языках.');
                     setUpgradeOpen(true);

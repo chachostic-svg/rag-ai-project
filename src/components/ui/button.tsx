@@ -14,7 +14,7 @@ const buttonVariants = cva(
           'border border-solid border-[#93B4BC] bg-white/80 text-[#020608] hover:bg-[#CAD2CB]',
         secondary: 'bg-[#CAD2CB] text-[#020608] hover:bg-[#b7c2ba]',
         ghost: 'bg-transparent text-[#1C252B] hover:bg-[#CAD2CB]/60',
-        pro: 'bg-gradient-to-r from-[#020608] via-[#1C252B] to-[#486B85] text-[#f5f7f5] hover:opacity-95 shadow-md',
+        pro: 'bg-[#1C252B] text-[#f5f7f5] hover:bg-[#020608] shadow-md',
       },
       size: {
         default: 'h-10 px-4 py-2',
