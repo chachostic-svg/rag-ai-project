@@ -25,30 +25,35 @@ export async function POST(req: NextRequest) {
     }
 
     const stripe = new Stripe(stripeSecretKey);
+    const stripePriceId = process.env.STRIPE_PRICE_ID?.trim();
     const origin =
       req.headers.get('origin') ||
       process.env.NEXT_PUBLIC_APP_URL ||
       'http://localhost:3000';
 
+    const lineItems = stripePriceId
+      ? [{ price: stripePriceId, quantity: 1 }]
+      : [
+          {
+            price_data: {
+              currency: 'usd',
+              product_data: {
+                name: 'LinguaSky AI Tutor — Pro Подписка',
+                description:
+                  'Безлимитная практика по всем 7 языкам: проверка произношения, Speaking, Listening и детальный разбор Writing.',
+              },
+              unit_amount: PRO_PRICE_USD_CENTS,
+              recurring: {
+                interval: 'month' as const,
+              },
+            },
+            quantity: 1,
+          },
+        ];
+
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
-      line_items: [
-        {
-          price_data: {
-            currency: 'usd',
-            product_data: {
-              name: 'LinguaSky AI Tutor — Pro Подписка',
-              description:
-                'Безлимитная практика по всем 7 языкам: проверка произношения, Speaking, Listening и детальный разбор Writing.',
-            },
-            unit_amount: PRO_PRICE_USD_CENTS,
-            recurring: {
-              interval: 'month',
-            },
-          },
-          quantity: 1,
-        },
-      ],
+      line_items: lineItems,
       metadata: {
         userId,
       },
